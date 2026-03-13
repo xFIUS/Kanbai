@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="fr" class="lang-fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kanbai — L'IDE natif propulsé par Claude AI, Codex, Copilot &amp; Gemini</title>
+  <meta name="description" content="Kanbai remplace 11 outils par une seule app native (macOS & Windows). Terminal, Kanban, Git, Packages, Claude AI, Codex, Copilot, Gemini, Database, API Tester, Code Analysis — tout unifié, zéro configuration. Téléchargez gratuitement.">
+  <meta property="og:title" content="Kanbai — Arrêtez de jongler entre vos outils. Claudez.">
+  <meta property="og:description" content="11 outils de dev dans une seule app native (macOS & Windows) avec Claude AI, Codex, Copilot et Gemini intégrés. Terminal, Git, Kanban, API Tester, Code Analysis et plus. Gratuit et open source.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    (function(){var l=localStorage.getItem('kanbai-lang')||(navigator.language||'').slice(0,2);if(l!=='fr')l='en';var h=document.documentElement;h.className='lang-'+l;h.lang=l;window.__lang=l;if(l!=='fr'){document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('img[data-src-'+l+']').forEach(function(i){i.src=i.getAttribute('data-src-'+l);});});}})();
+  </script>
+</head>
+<body>
+  <!-- Skip to content -->
+  <a href="#main" class="skip-link">
+    <span data-lang="fr">Aller au contenu</span>
+    <span data-lang="en">Skip to content</span>
+  </a>
+
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="#" class="logo" aria-label="Kanbai">
+        <img src="assets/icon-128.png" alt="" width="32" height="32">
+        <span>Kanbai</span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Navigation principale">
+        <a href="#home" data-tab="home" class="nav-current">
+          <span data-lang="fr">Accueil</span>
+          <span data-lang="en">Home</span>
+        </a>
+        <a href="#features" data-tab="features">
+          <span data-lang="fr">Fonctionnalités</span>
+          <span data-lang="en">Features</span>
+        </a>
+        <a href="docs.html">
+          <span data-lang="fr">Documentation</span>
+          <span data-lang="en">Docs</span>
+        </a>
+      </nav>
+      <div class="header-actions">
+        <button class="lang-toggle" id="lang-toggle" aria-label="Switch language">
+          <span data-lang="fr">EN</span>
+          <span data-lang="en">FR</span>
+        </button>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" data-panel="home">
+      <div class="container">
+        <div class="hero-content animate-in">
+          <span class="badge">
+            <span data-lang="fr">Open source &middot; macOS &amp; Windows</span>
+            <span data-lang="en">Open source &middot; macOS &amp; Windows</span>
+            <span class="badge-version" id="hero-version"></span>
+          </span>
+          <h1>
+            <span data-lang="fr">Arrêtez de jongler<br>entre vos outils. <em class="hero-claudez">Claudez.</em></span>
+            <span data-lang="en">Stop juggling<br>your tools. <em class="hero-claudez">Claude this.</em></span>
+          </h1>
+          <p class="hero-subtitle">
+            <span data-lang="fr">Écrivez un ticket. Claude le résout. Vous reviewez. C'est tout.</span>
+            <span data-lang="en">Write a ticket. Claude solves it. You review. That's it.</span>
+          </p>
+          <p class="hero-description">
+            <span data-lang="fr">Le Kanban de Kanbai transforme chaque tâche en action concrete pour Claude AI. Il code, il met a jour le ticket en temps reel, vous gardez le contrôle. Plus Terminal, Git et 8 autres outils — dans une seule fenêtre.</span>
+            <span data-lang="en">Kanbai's Kanban turns every task into a concrete action for Claude AI. It codes, it updates the ticket in real time, you stay in control. Plus Terminal, Git and 8 more tools — in a single window.</span>
+          </p>
+          <p class="hero-also">
+            <span data-lang="fr">Tourne aussi avec <em class="hero-codex">Codex</em>, <em class="hero-copilot">Copilot</em>, <em class="hero-gemini">Gemini</em>.</span>
+            <span data-lang="en">Also works with <em class="hero-codex">Codex</em>, <em class="hero-copilot">Copilot</em>, <em class="hero-gemini">Gemini</em>.</span>
+          </p>
+          <div class="hero-actions">
+            <a href="https://github.com/AntonyCanut/Kanbai/releases/latest" class="btn btn-primary" id="hero-download" target="_blank" rel="noopener">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              <span id="hero-download-label">
+                <span data-lang="fr">Télécharger gratuitement</span>
+                <span data-lang="en">Download for free</span>
+              </span>
+            </a>
+            <a href="https://github.com/AntonyCanut/Kanbai" class="btn btn-secondary" target="_blank" rel="noopener">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+              </svg>
+              GitHub
+            </a>
+            <a href="docs.html" class="btn btn-secondary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+              </svg>
+              Docs
+            </a>
+          </div>
+          <!-- Terminal-style install hint -->
+          <div class="hero-install">
+            <div class="install-block">
+              <span class="install-prompt">$</span>
+              <span class="install-cmd" id="install-cmd">brew install --cask AntonyCanut/kanbai/kanbai</span>
+              <button class="install-copy" id="install-copy" aria-label="Copy install command">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+              </button>
+            </div>
+            <p class="install-hint">
+              <span data-lang="fr">Ou <a href="https://github.com/AntonyCanut/Kanbai/releases/latest" id="install-direct-link" target="_blank" rel="noopener">telecharger directement</a> &middot; macOS &amp; Windows</span>
+              <span data-lang="en">Or <a href="https://github.com/AntonyCanut/Kanbai/releases/latest" target="_blank" rel="noopener">download directly</a> &middot; macOS &amp; Windows</span>
+            </p>
+          </div>
+        </div>
+        <div class="hero-screenshot animate-in">
+          <div class="hero-screenshot-glow"></div>
+          <img data-src-fr="screenshots/screenshot-kanban-fr.png" data-src-en="screenshots/screenshot-kanban-en.png" src="screenshots/screenshot-kanban-fr.png" alt="Kanbai — Kanban AI : gerez vos tâches et laissez Claude les resoudre automatiquement" width="1200" height="750" loading="eager">
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats bar -->
+    <section class="stats-bar" data-panel="home">
+      <div class="container">
+        <div class="stats-row animate-in">
+          <div class="stat-item">
+            <span class="stat-number">11</span>
+            <span class="stat-label">
+              <span data-lang="fr">outils intégrés</span>
+              <span data-lang="en">integrated tools</span>
+            </span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-number">0</span>
+            <span class="stat-label">
+              <span data-lang="fr">configuration requise</span>
+              <span data-lang="en">configuration needed</span>
+            </span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-number">1</span>
+            <span class="stat-label">
+              <span data-lang="fr">seule fenêtre</span>
+              <span data-lang="en">single window</span>
+            </span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-number">100%</span>
+            <span class="stat-label">
+              <span data-lang="fr">gratuit &amp; open source</span>
+              <span data-lang="en">free &amp; open source</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section" id="features" data-panel="features">
+      <div class="container">
+        <h2 class="section-title animate-in">
+          <span data-lang="fr">11 outils. Une seule fenêtre.<br>Zero friction.</span>
+          <span data-lang="en">11 tools. One window.<br>Zero friction.</span>
+        </h2>
+        <p class="section-subtitle animate-in">
+          <span data-lang="fr">Chaque outil est pense pour fonctionner avec les autres. Pas de plugins a installér, pas de configuration a gerer.</span>
+          <span data-lang="en">Every tool is designed to work with the others. No plugins to install, no configuration to manage.</span>
+        </p>
+
+        <!-- Feature highlights — 3 featured cards -->
+        <div class="features-highlight animate-in">
+          <!-- Kanban — star feature -->
+          <div class="feature-highlight-card">
+            <div class="feature-highlight-text">
+              <div class="feature-icon feature-icon--claude">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="7" height="9" rx="1"/>
+                  <rect x="14" y="3" width="7" height="5" rx="1"/>
+                  <rect x="14" y="12" width="7" height="9" rx="1"/>
+                  <rect x="3" y="16" width="7" height="5" rx="1"/>
+                </svg>
+              </div>
+              <h3>
+                <span data-lang="fr">Kanban + IA = développement accelere</span>
+                <span data-lang="en">Kanban + AI = accelerated development</span>
+              </h3>
+              <p>
+                <span data-lang="fr">Le coeur de Kanbai. Écrivez une tâche, assignez-la a Claude, Codex ou Copilot, l'agent code pendant que vous avancez sur autre chose. Chaque ticket garde le contexte complet : description, fichiers cibles, priorité, labels. L'agent met a jour le statut en temps reel — vous voyez exactement ou en est chaque tâche. 5 colonnes, filtres par tags et scopes, et surtout : zéro perte de contexte entre les sessions. <strong>Nouveau : le Mode CTO</strong> — activez l'amélioration continue et laissez Claude améliorer votre codebase automatiquement, session apres session.</span>
+                <span data-lang="en">The heart of Kanbai. Write a task, assign it to Claude, Codex or Copilot, the agent codes while you move on to something else. Each ticket keeps full context: description, target files, priority, labels. The agent updates the status in real time — you see exactly where each task stands. 5 columns, tag and scope filters, and most importantly: zero context loss between sessions. <strong>New: CTO Mode</strong> — enable continuous improvement and let Claude enhance your codebase automatically, session after session.</span>
+              </p>
+            </div>
+            <div class="feature-highlight-img">
+              <img data-src-fr="screenshots/screenshot-kanban-fr.png" data-src-en="screenshots/screenshot-kanban-en.png" src="screenshots/screenshot-kanban-fr.png" alt="Kanban AI avec 5 colonnes et suivi en temps reel de Claude" loading="lazy">
+            </div>
+          </div>
+          <!-- Terminal -->
+          <div class="feature-highlight-card feature-highlight-card--reverse">
+            <div class="feature-highlight-text">
+              <div class="feature-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="4 17 10 11 4 5"/>
+                  <line x1="12" y1="19" x2="20" y2="19"/>
+                </svg>
+              </div>
+              <h3>Terminal</h3>
+              <p>
+                <span data-lang="fr">Un vrai terminal, pas un gadget. Onglets multiples, split panes avec Claude Code a côté de votre shell, et tous vos scripts accèssibles en un clic. Vous ne reviendrez plus a iTerm.</span>
+                <span data-lang="en">A real terminal, not a gimmick. Multiple tabs, split panes with Claude Code next to your shell, and all your scripts one click away. You won't go back to iTerm.</span>
+              </p>
+            </div>
+            <div class="feature-highlight-img">
+              <img data-src-fr="screenshots/screenshot-terminal-fr.png" data-src-en="screenshots/screenshot-terminal-en.png" src="screenshots/screenshot-terminal-fr.png" alt="Terminal split avec Claude Code et shell" loading="lazy">
+            </div>
+          </div>
+          <!-- Claude AI -->
+          <div class="feature-highlight-card">
+            <div class="feature-highlight-text">
+              <div class="feature-icon feature-icon--claude">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2a4 4 0 0 0-4 4v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2h-2V6a4 4 0 0 0-4-4z"/>
+                  <circle cx="12" cy="15" r="2"/>
+                </svg>
+              </div>
+              <h3>
+                <span data-lang="fr">Claude AI, Codex, Copilot &amp; Gemini sous contrôle</span>
+                <span data-lang="en">Claude AI, Codex, Copilot &amp; Gemini under control</span>
+              </h3>
+              <p>
+                <span data-lang="fr">Quatre agents IA, un seul tableau de bord. Claude, Codex, Copilot et Gemini disposent chacun de leur configuration dédiée : modèle et performances, sécurité et sandbox, agents et skills personnalisables, intégrations MCP et workflows, mémoire et règles hierarchiques. Vous decidez exactement ce que chaque agent peut faire.</span>
+                <span data-lang="en">Four AI agents, one dashboard. Claude, Codex, Copilot and Gemini each have their own dedicated configuration: model and performance, security and sandbox, customizable agents and skills, MCP integrations and workflows, memory and hierarchical rules. You decide exactly what each agent can do.</span>
+              </p>
+            </div>
+            <div class="feature-highlight-img">
+              <img src="screenshots/screenshot-claude-profil-fr.png" data-src-fr="screenshots/screenshot-claude-profil-fr.png" data-src-en="screenshots/screenshot-claude-profil-en.png" alt="Claude AI — Panneau de contrôle avec profils et permissions" loading="lazy">
+            </div>
+          </div>
+        </div>
+
+        <!-- Feature grid — remaining features -->
+        <div class="features-grid animate-in">
+          <!-- Git -->
+          <div class="feature-card" data-screenshot="git">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="18" cy="18" r="3"/>
+                <circle cx="6" cy="6" r="3"/>
+                <path d="M6 21V9a9 9 0 0 0 9 9"/>
+              </svg>
+            </div>
+            <h3>Git</h3>
+            <p>
+              <span data-lang="fr">Branches, commits, staging, diffs, stash, push — tout en visuel, a portee de clic. Pour ceux qui en ont marre de taper <code>git status</code> 50 fois par jour.</span>
+              <span data-lang="en">Branches, commits, staging, diffs, stash, push — all visual, one click away. For those tired of typing <code>git status</code> 50 times a day.</span>
+            </p>
+          </div>
+          <!-- Packages -->
+          <div class="feature-card" data-screenshot="npm">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                <line x1="12" y1="22.08" x2="12" y2="12"/>
+              </svg>
+            </div>
+            <h3>Packages</h3>
+            <p>
+              <span data-lang="fr">Gestionnaire multi-ecosystème (npm, Go, pip, Cargo, NuGet...) avec chat IA intégré. Analysez vos dépendances, détectéz les failles et mettez a jour en un clic — Claude vous assiste.</span>
+              <span data-lang="en">Multi-ecosystem manager (npm, Go, pip, Cargo, NuGet...) with built-in AI chat. Analyze dependencies, detect vulnerabilities and update in one click — Claude assists you.</span>
+            </p>
+          </div>
+          <!-- Stats -->
+          <div class="feature-card" data-screenshot="stats">
+            <div class="feature-icon feature-icon--success">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="20" x2="18" y2="10"/>
+                <line x1="12" y1="20" x2="12" y2="4"/>
+                <line x1="6" y1="20" x2="6" y2="14"/>
+              </svg>
+            </div>
+            <h3>
+              <span data-lang="fr">Statistiques</span>
+              <span data-lang="en">Statistics</span>
+            </h3>
+            <p>
+              <span data-lang="fr">Comprenez votre codebase en un coup d'oeil : nombre de fichiers, repartition par langage, fichiers les plus lourds. Ideal avant un refactoring ou un audit.</span>
+              <span data-lang="en">Understand your codebase at a glance: file count, language distribution, heaviest files. Ideal before a refactoring or an audit.</span>
+            </p>
+          </div>
+          <!-- Prompts -->
+          <div class="feature-card" data-screenshot="prompts">
+            <div class="feature-icon feature-icon--purple">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+              </svg>
+            </div>
+            <h3>Prompts</h3>
+            <p>
+              <span data-lang="fr">Bibliothèque de prompts prets à l'emploi : dev, qualité, docs, DevOps. Envoyéz-les directement a Claude ou transformez-les en tickets Kanban. Vos meilleures pratiques, à un clic.</span>
+              <span data-lang="en">Ready-to-use prompt library: dev, quality, docs, DevOps. Send them directly to Claude or turn them into Kanban tickets. Your best practices, one click away.</span>
+            </p>
+          </div>
+          <!-- Database -->
+          <div class="feature-card" data-screenshot="database">
+            <div class="feature-icon feature-icon--success">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <ellipse cx="12" cy="5" rx="9" ry="3"/>
+                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/>
+                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+              </svg>
+            </div>
+            <h3>Database Explorer</h3>
+            <p>
+              <span data-lang="fr">Interrogez vos bases en langage naturel grace au chat IA intégré. PostgreSQL, MySQL, MongoDB, SQLite, MSSQL — Claude généré le SQL, l'execute et vous explique les résultats. Backup/restore, tags d'environnement et permissions granulaires inclus.</span>
+              <span data-lang="en">Query your databases in natural language with the built-in AI chat. PostgreSQL, MySQL, MongoDB, SQLite, MSSQL — Claude generates SQL, executes it and explains the results. Backup/restore, environment tags and granular permissions included.</span>
+            </p>
+          </div>
+          <!-- Code Analysis -->
+          <div class="feature-card" data-screenshot="code-analysis">
+            <div class="feature-icon feature-icon--claude">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 12l2 2 4-4"/>
+                <path d="M12 3a9.004 9.004 0 0 0-8.716 6.747A9.01 9.01 0 0 0 12 21a9.01 9.01 0 0 0 8.716-11.253A9.004 9.004 0 0 0 12 3z"/>
+              </svg>
+            </div>
+            <h3>Code Analysis</h3>
+            <p>
+              <span data-lang="fr">Analysez la qualité et la sécurité de votre code. Détection automatique des outils installés, filtrage par langage, niveaux de sévérité (critical, high, medium, low), note globale du projet (A-F), et creation de tickets Kanban a partir des findings. Votre audit qualité, en un clic.</span>
+              <span data-lang="en">Analyze your code quality and security. Auto-detection of installed tools, language-aware filtering, severity levels (critical, high, medium, low), project-wide grading (A-F), and Kanban ticket creation from findings. Your quality audit, one click away.</span>
+            </p>
+          </div>
+          <!-- API Tester -->
+          <div class="feature-card" data-screenshot="api">
+            <div class="feature-icon feature-icon--warning">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+              </svg>
+            </div>
+            <h3>API Tester</h3>
+            <p>
+              <span data-lang="fr">Un vrai client API intégré, pas un gadget. Collections de requêtes, environnements avec substitution de variables, assertions automatiques (status, body, headers, JSON path, temps de réponse), chaines de requêtes — le tout sauvegarde par projet. Postman peut prendre sa retraite.</span>
+              <span data-lang="en">A real built-in API client, not a toy. Request collections, environments with variable substitution, automated assertions (status, body, headers, JSON path, response time), request chains — all saved per project. Postman can retire.</span>
+            </p>
+          </div>
+          <!-- Health Checks -->
+          <div class="feature-card" data-screenshot="healthcheck">
+            <div class="feature-icon feature-icon--success">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+              </svg>
+            </div>
+            <h3>Health Checks</h3>
+            <p>
+              <span data-lang="fr">Surveillance continue de vos endpoints. Scheduler intégré avec intervalles configurables, détection automatique des incidents, historique détaille et indicateurs de statut en temps reel. Alerte des qu'un service tombe, résolution tracee quand il remonte.</span>
+              <span data-lang="en">Continuous endpoint monitoring. Built-in scheduler with configurable intervals, automatic incident detection, detailed history and real-time status indicators. Alert when a service goes down, resolution tracked when it recovers.</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scréénshots -->
+    <section class="section section--dark" id="screenshots" data-panel="features">
+      <div class="container">
+        <h2 class="section-title animate-in">
+          <span data-lang="fr">Voyez la difference</span>
+          <span data-lang="en">See the difference</span>
+        </h2>
+        <p class="section-subtitle animate-in">
+          <span data-lang="fr">Chaque vue est concue pour aller à l'essentiel. Pas de menus imbriques, pas de configurations cachees.</span>
+          <span data-lang="en">Every view is designed to get to the point. No nested menus, no hidden configuration.</span>
+        </p>
+        <div class="screenshot-tabs animate-in" role="tablist">
+          <button class="tab active" data-tab="kanban" role="tab" aria-selected="true">Kanban</button>
+          <button class="tab" data-tab="terminal" role="tab" aria-selected="false">Terminal</button>
+          <button class="tab" data-tab="git" role="tab" aria-selected="false">Git</button>
+          <button class="tab" data-tab="claude" role="tab" aria-selected="false">Claude AI</button>
+          <button class="tab" data-tab="claude-memory" role="tab" aria-selected="false">
+            <span data-lang="fr">Mémoire</span>
+            <span data-lang="en">Memory</span>
+          </button>
+          <button class="tab" data-tab="npm" role="tab" aria-selected="false">Packages</button>
+          <button class="tab" data-tab="stats" role="tab" aria-selected="false">Stats</button>
+          <button class="tab" data-tab="prompts" role="tab" aria-selected="false">Prompts</button>
+          <button class="tab" data-tab="database" role="tab" aria-selected="false">Database</button>
+          <button class="tab" data-tab="code-analysis" role="tab" aria-selected="false">Code Analysis</button>
+          <button class="tab" data-tab="api" role="tab" aria-selected="false">API Tester</button>
+          <button class="tab" data-tab="healthcheck" role="tab" aria-selected="false">Health Checks</button>
+          <button class="tab" data-tab="pixel-agents" role="tab" aria-selected="false">Pixel Agents</button>
+        </div>
+        <div class="screenshot-viewer animate-in">
+          <div class="screenshot-panel active" id="tab-kanban" role="tabpanel">
+            <img src="screenshots/screenshot-kanban-fr.png" data-src-fr="screenshots/screenshot-kanban-fr.png" data-src-en="screenshots/screenshot-kanban-en.png" alt="Vue Kanban" loading="lazy">
+            <p class="screenshot-caption">
+              <span data-lang="fr">Kanban propulsé par l'IA : ecrivez une tâche, Claude la résout. 5 colonnes (À faire, En cours, En attente, Échoué, Terminé), contexte complet par ticket, suivi en temps reel. Votre backlog se vide tout seul.</span>
+              <span data-lang="en">AI-powered Kanban: write a task, Claude solves it. 5 columns (To Do, In Progress, Waiting, Failed, Done), full context per ticket, real-time tracking. Your backlog clears itself.</span>
+            </p>
+          </div>
+          <div class="screenshot-panel" id="tab-terminal" role="tabpanel">
+            <img src="screenshots/screenshot-terminal-fr.png" data-src-fr="screenshots/screenshot-terminal-fr.png" data-src-en="screenshots/screenshot-terminal-en.png" alt="Vue Terminal" loading="lazy">
+            <p class="screenshot-caption">
+              <span data-lang="fr">Terminal split : Claude Code a gauche, votre shell a droite. Scripts du projet en accès direct dans la barre. Changez d'onglet, pas d'application.</span>
+              <span data-lang="en">Split terminal: Claude Code on the left, your shell on the right. Project scripts in the toolbar. Switch tabs, not applications.</span>
+            </p>
+          </div>
+          <div class="screenshot-panel" id="tab-git" role="tabpanel">
+            <img src="screenshots/screenshot-git-fr.png" data-src-fr="screenshots/screenshot-git-fr.png" data-src-en="screenshots/screenshot-git-en.png" alt="Vue Git" loading="lazy">
+            <p class="screenshot-caption">
+              <span data-lang="fr">Tout Git en une vue : branches locales, historique de commits, fichiers staged et modifiés, zone de commit intégrée. Fetch, Pull, Push, Stash — tout est la.</span>
+              <span data-lang="en">All of Git in one view: local branches, commit history, staged and modified files, integrated commit area. Fetch, Pull, Push, Stash — it's all here.</span>
+            </p>
+          </div>
+          <div class="screenshot-panel" id="tab-claude" role="tabpanel">
+            <img src="screenshots/screenshot-claude-fr.png" data-src-fr="screenshots/screenshot-claude-fr.png" data-src-en="screenshots/screenshot-claude-en.png" alt="Vue Claude AI — Général" loading="lazy">
+            <p class="screenshot-caption">
+              <span data-lang="fr">Tableau de bord IA unifié : Claude, Codex, Copilot et Gemini, chacun avec leur configuration dédiée (Général, Sécurité &amp; Sandbox, Agents &amp; Skills, Intégrations, Mémoire). Selection du modèle, permissions, fonctionnalités avancées et equipes d'agents. Le panneau IA le plus configurable du marche.</span>
+              <span data-lang="en">Unified AI dashboard: Claude, Codex, Copilot and Gemini, each with their dedicated configuration (General, Security &amp; Sandbox, Agents &amp; Skills, Integrations, Memory). Model selection, permissions, advanced features and agent teams. The most configurable AI panel on the market.</span>
+            </p>
+          </div>
+          <div class="screenshot-panel" id="tab-claude-memory" role="tabpanel">
+            <img src="screenshots/screenshot-claude-md-fr.png" data-src-fr="screenshots/screenshot-claude-md-fr.png" data-src-en="screenshots/screenshot-claude-md-en.png" alt="Vue Mémoire Claude" loading="lazy">
+            <p class="screenshot-caption">
+              <span data-lang="fr">Onglet Mémoire : gestionnaire de règles hierarchique, editeurs CLAUDE.md (projet, utilisateur, local) et mémoire geree. Toutes les instructions de Claude centralisees en un seul endroit.</span>
+              <span data-lang="en">Memory tab: hierarchical rules manager, CLAUDE.md editors (project, user, local) and managed memory. All Claude instructions centralized in one place.</span>
+            </p>
+          </div>
+          <div class="screenshot-panel" id="tab-npm" role="tabpanel">
+            <img src="screenshots/screenshot-packages-fr.png" data-src-fr="screenshots/screenshot-packages-fr.png" data-src-en="screenshots/screenshot-packages-en.png" alt="Vue Packages" loading="lazy">
+            <p class="screenshot-caption">
+              <span data-lang="fr">Gestionnaire multi-ecosystème : npm, Go, pip, Cargo, NuGet et plus. Filtres intelligents, liens directs vers les registres, mises à jour en un clic, et chat IA pour analyser vos dépendances en profondeur.</span>
+              <span data-lang="en">Multi-ecosystem manager: npm, Go, pip, Cargo, NuGet and more. Smart filters, direct registry links, one-click updates, and AI chat to analyze your dependencies in depth.</span>
+            </p>
+          </div>
+          <div class="screenshot-panel" id="tab-stats" role="tabpanel">
+            <img src="screenshots/screenshot-stats-fr.png" data-src-fr="screenshots/screenshot-stats-fr.png" data-src-en="screenshots/screenshot-stats-en.png" alt="Vue Stats" loading="lazy">
+            <p class="screenshot-caption">
+              <span data-lang="fr">Vue d'ensemble de votre projet : nombre de fichiers, lignes totales, repartition par type, classement des fichiers les plus volumineux. Votre codebase n'a plus de secrets.</span>
+              <span data-lang="en">Project overview: file count, total lines, distribution by type, largest files ranking. Your codebase has no more secrets.</span>
+            </p>
+          </div>
+          <div class="screenshot-panel" id="tab-prompts" role="tabpanel">
+            <img src="screenshots/screenshot-prompts-fr.png" data-src-fr="screenshots/screenshot-prompts-fr.png" data-src-en="screenshots/screenshot-prompts-en.png" alt="Vue Prompts" loading="lazy">
+            <p class="screenshot-caption">
+              <span data-lang="fr">Bibliothèque de prompts organises par catégorie : Développement, Qualité, Documentation, DevOps. Envoyéz-les directement a Claude ou transformez-les en tickets Kanban en un clic.</span>
+              <span data-lang="en">Prompt library organized by category: Development, Quality, Documentation, DevOps. Send directly to Claude or turn into Kanban tickets with one click.</span>
+            </p>
+          </div>
+          <div class="screenshot-panel" id="tab-database" role="tabpanel">
+            <img src="screenshots/screenshot-database-fr.png" data-src-fr="screenshots/screenshot-database-fr.png" data-src-en="screenshots/screenshot-database-en.png" alt="Vue Database Explorer avec chat IA" loading="lazy">
+            <p class="screenshot-caption">
+              <span data-lang="fr">Database Explorer avec IA intégrée : interrogez vos bases en langage naturel, Claude généré le SQL et explique les résultats. Tags d'environnement, permissions NL granulaires, backup/restore et export CSV.</span>
+              <span data-lang="en">Database Explorer with built-in AI: query databases in natural language, Claude generates SQL and explains results. Environment tags, granular NL permissions, backup/restore and CSV export.</span>
+            </p>
+          </div>
+          <div class="screenshot-panel" id="tab-code-analysis" role="tabpanel">
+            <img src="screenshots/screenshot-code-analysis-fr.png" data-src-fr="screenshots/screenshot-code-analysis-fr.png" data-src-en="screenshots/screenshot-code-analysis-en.png" alt="Vue Code Analysis" loading="lazy">
+            <p class="screenshot-caption">
+              <span data-lang="fr">Analyse de code : outils détectés automatiquement selon le langage, findings classes par sévérité, note globale du projet (A-F), et creation en masse de tickets Kanban pour corriger les problemes trouves.</span>
+              <span data-lang="en">Code analysis: tools auto-detected by language, findings sorted by severity, project-wide grade (A-F), and bulk Kanban ticket creation to fix the issues found.</span>
+            </p>
+          </div>
+          <div class="screenshot-panel" id="tab-api" role="tabpanel">
+            <img src="screenshots/screenshot-api-fr.png" data-src-fr="screenshots/screenshot-api-fr.png" data-src-en="screenshots/screenshot-api-en.png" alt="Vue API Tester" loading="lazy">
+            <p class="screenshot-caption">
+              <span data-lang="fr">Client API complet : collections de requêtes organisees, environnements avec variables, assertions automatiques (status, JSON path, temps de réponse) et indicateurs visuels de réponse. Import/export pour partager vos tests avec l'equipe.</span>
+              <span data-lang="en">Full API client: organized request collections, environments with variables, automated assertions (status, JSON path, response time) and visual response indicators. Import/export to share your tests with the team.</span>
+            </p>
+          </div>
+          <div class="screenshot-panel" id="tab-healthcheck" role="tabpanel">
+            <img src="screenshots/screenshot-healthcheck-fr.png" data-src-fr="screenshots/screenshot-healthcheck-fr.png" data-src-en="screenshots/screenshot-healthcheck-en.png" alt="Vue Health Checks" loading="lazy">
+            <p class="screenshot-caption">
+              <span data-lang="fr">Moniteur de sante : checks dans la barre latérale avec indicateurs de statut en temps reel, scheduler configurable (secondes, minutes, heures), historique pagine des exécutions et détection automatique des incidents.</span>
+              <span data-lang="en">Health monitor: checks in the sidebar with real-time status indicators, configurable scheduler (seconds, minutes, hours), paginated execution history and automatic incident detection.</span>
+            </p>
+          </div>
+          <div class="screenshot-panel" id="tab-pixel-agents" role="tabpanel">
+            <img src="screenshots/screenshot-pixel-agents-fr.png" data-src-fr="screenshots/screenshot-pixel-agents-fr.png" data-src-en="screenshots/screenshot-pixel-agents-en.png" alt="Vue Pixel Agents" loading="lazy">
+            <p class="screenshot-caption">
+              <span data-lang="fr">Pixel Agents : vos agents IA (Claude, Codex, Copilot, Gemini) visualisés comme des personnages pixel art dans un bureau virtuel. Ajoutez des agents, personnalisez le layout, et suivez leur activité de manière ludique.</span>
+              <span data-lang="en">Pixel Agents: your AI agents (Claude, Codex, Copilot, Gemini) visualized as pixel art characters in a virtual office. Add agents, customize the layout, and track their activity in a fun way.</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Workspace -->
+    <section class="section" id="workspace-section" data-panel="home">
+      <div class="container">
+        <div class="workspace-block animate-in">
+          <div class="workspace-text">
+            <h2>
+              <span data-lang="fr">Namespaces &amp; Workspaces.<br>Vos projets, organises.</span>
+              <span data-lang="en">Namespaces &amp; Workspaces.<br>Your projects, organized.</span>
+            </h2>
+            <p>
+              <span data-lang="fr">Organisez vos workspaces par namespace : perso, boulot, open source — a vous de choisir. Chaque namespace regroupe ses propres workspaces, chaque workspace isole sa config Claude, son Kanban, ses scripts. Basculez d'un contexte à l'autre via le dropdown de la sidebar, sans jamais melanger vos projets. Vous gerez 3 clients et 5 projets perso ? Kanbai aussi.</span>
+              <span data-lang="en">Organize your workspaces by namespace: personal, work, open source — your call. Each namespace groups its own workspaces, each workspace isolates its Claude config, Kanban, and scripts. Switch contexts via the sidebar dropdown, never mixing your projects. You manage 3 clients and 5 personal projects? So does Kanbai.</span>
+            </p>
+            <ul class="workspace-features">
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-lang="fr">Namespaces pour grouper vos workspaces par contexte</span>
+                <span data-lang="en">Namespaces to group your workspaces by context</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-lang="fr">Basculement instantane entre namespaces et projets</span>
+                <span data-lang="en">Instant switching between namespaces and projects</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-lang="fr">Arborescence de fichiers avec icônes par type</span>
+                <span data-lang="en">File tree with per-type icons</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-lang="fr">Configuration isolee par workspace</span>
+                <span data-lang="en">Isolated per-workspace config</span>
+              </li>
+            </ul>
+          </div>
+          <div class="workspace-img">
+            <img src="screenshots/screenshot-workspace-fr.png" data-src-fr="screenshots/screenshot-workspace-fr.png" data-src-en="screenshots/screenshot-workspace-en.png" alt="Multi-workspace avec arborescence et fichiers récents" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Built for devs -->
+    <section class="section section--dark" id="built-for-devs" data-panel="home">
+      <div class="container">
+        <div class="dev-block animate-in">
+          <h2>
+            <span data-lang="fr">Construit par un dev, pour les devs</span>
+            <span data-lang="en">Built by a dev, for devs</span>
+          </h2>
+          <p>
+            <span data-lang="fr">Kanbai est ne d'une frustration simple : pourquoi faut-il 11 apps pour faire le travail d'une seule ? Terminal, gestionnaire Git, Kanban avec Mode CTO, gestionnaire de packages multi-ecosystème avec IA, statistiques, editeur de prompts, panneau IA unifié (Claude, Codex, Copilot) avec MCP et workflows, explorateur de bases de données avec chat IA, testeur d'API, analyse de code — tout est la, dans une app native rapide et elegante, sur macOS et Windows. Mises à jour automatiques, open source, gratuit, sans tracking.</span>
+            <span data-lang="en">Kanbai was born from a simple frustration: why do we need 11 apps to do the job of one? Terminal, Git manager, Kanban with CTO Mode, multi-ecosystem package manager with AI, statistics, prompt editor, unified AI panel (Claude, Codex, Copilot) with MCP and workflows, database explorer with AI chat, API tester, code analysis — it's all here, in a fast and elegant native app on macOS and Windows. Auto-updates, open source, free, no tracking.</span>
+          </p>
+          <div class="dev-features">
+            <div class="dev-feature">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+              <div>
+                <strong>
+                  <span data-lang="fr">macOS &amp; Windows</span>
+                  <span data-lang="en">macOS &amp; Windows</span>
+                </strong>
+                <span>
+                  <span data-lang="fr">Electron optimise, natif sur chaque plateforme, raccourcis système</span>
+                  <span data-lang="en">Optimized Electron, native on each platform, system shortcuts</span>
+                </span>
+              </div>
+            </div>
+            <div class="dev-feature">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+              <div>
+                <strong>
+                  <span data-lang="fr">Vie privée respectee</span>
+                  <span data-lang="en">Privacy respected</span>
+                </strong>
+                <span>
+                  <span data-lang="fr">Zéro telemetrie, zéro tracking, vos données restent locales</span>
+                  <span data-lang="en">Zero telemetry, zero tracking, your data stays local</span>
+                </span>
+              </div>
+            </div>
+            <div class="dev-feature">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"/>
+                <polyline points="8 6 2 12 8 18"/>
+              </svg>
+              <div>
+                <strong>
+                  <span data-lang="fr">Open source</span>
+                  <span data-lang="en">Open source</span>
+                </strong>
+                <span>
+                  <span data-lang="fr">Code source ouvert, licence MIT, contributions bienvenues</span>
+                  <span data-lang="en">Open source code, MIT license, contributions welcome</span>
+                </span>
+              </div>
+            </div>
+            <div class="dev-feature">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="23 4 23 10 17 10"/>
+                <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+              </svg>
+              <div>
+                <strong>
+                  <span data-lang="fr">Mises à jour auto</span>
+                  <span data-lang="en">Auto-updates</span>
+                </strong>
+                <span>
+                  <span data-lang="fr">Mises à jour automatiques depuis GitHub, notification intégrée</span>
+                  <span data-lang="en">Automatic updates from GitHub, built-in notification</span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download -->
+    <section class="section" id="download" data-panel="home">
+      <div class="container">
+        <div class="download-block animate-in">
+          <img src="assets/icon-256.png" alt="" width="96" height="96" class="download-icon">
+          <h2>
+            <span data-lang="fr">Pret a simplifier votre workflow ?</span>
+            <span data-lang="en">Ready to simplify your workflow?</span>
+          </h2>
+          <p>
+            <span data-lang="fr">Téléchargez Kanbai, ouvrez-le, pointez vers votre projet. C'est tout. Pas de compte a créer, pas de configuration, pas de tutoriel de 30 minutes.</span>
+            <span data-lang="en">Download Kanbai, open it, point to your project. That's it. No account to create, no configuration, no 30-minute tutorial.</span>
+          </p>
+          <div class="download-buttons" id="download-buttons">
+            <a href="https://github.com/AntonyCanut/Kanbai/releases/latest" class="btn btn-primary btn-lg download-btn-os" id="download-mac" data-os="mac" target="_blank" rel="noopener">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+              <span>
+                <span data-lang="fr">Télécharger pour macOS</span>
+                <span data-lang="en">Download for macOS</span>
+              </span>
+              <span class="download-version" id="download-version-mac"></span>
+            </a>
+            <a href="https://github.com/AntonyCanut/Kanbai/releases/latest" class="btn btn-secondary btn-lg download-btn-os" id="download-win" data-os="win" target="_blank" rel="noopener">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg>
+              <span>
+                <span data-lang="fr">Télécharger pour Windows</span>
+                <span data-lang="en">Download for Windows</span>
+              </span>
+              <span class="download-version" id="download-version-win"></span>
+            </a>
+          </div>
+          <div class="download-meta" id="download-meta">
+            <span id="download-meta-info">
+              <span class="download-meta-mac">macOS 12+ &middot; Apple Silicon &amp; Intel &middot; <span id="download-size-mac">~150 MB</span></span>
+              <span class="download-meta-win">Windows 10+ &middot; x64 &middot; <span id="download-size-win">~120 MB</span></span>
+            </span>
+            <span class="sep">&middot;</span>
+            <span data-lang="fr">Gratuit — pour toujours</span>
+            <span data-lang="en">Free — forever</span>
+          </div>
+          <div class="download-links" id="download-links">
+            <a href="https://github.com/AntonyCanut/Kanbai/releases" target="_blank" rel="noopener">
+              <span data-lang="fr">Toutes les versions</span>
+              <span data-lang="en">All releases</span>
+            </a>
+            <span class="sep">&middot;</span>
+            <a href="https://github.com/AntonyCanut/Kanbai/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span data-lang="fr">Créé par <a href="https://www.linkedin.com/in/antonykervazocanut/" target="_blank" rel="noopener"><strong>Antony Kervazo Canut</strong></a></span>
+        <span data-lang="en">Built by <a href="https://www.linkedin.com/in/antonykervazocanut/" target="_blank" rel="noopener"><strong>Antony Kervazo Canut</strong></a></span>
+        <span class="sep">&middot;</span>
+        <span data-lang="fr">Licence MIT</span>
+        <span data-lang="en">MIT License</span>
+      </div>
+      <div class="footer-right">
+        <a href="https://github.com/AntonyCanut/Kanbai" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
